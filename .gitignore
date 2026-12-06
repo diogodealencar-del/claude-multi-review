@@ -1,0 +1,10 @@
+.env
+.env.*
+*.pem
+*.key
+.DS_Store
+__pycache__/
+.venv/
+node_modules/
+reports/
+.claude/settings.local.json

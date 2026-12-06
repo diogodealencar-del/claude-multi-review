@@ -1,0 +1,9 @@
+# Proposed architecture
+
+Claude Code plugin -> coordinator -> provider adapters -> separate findings -> Claude consolidation -> human decision.
+
+Validate native marketplace layout and skill invocation before writing manifests. Proposed namespace: multi-review. Commands: /multi-review:review and /multi-review:doctor. Support gpt, gemini, all. Use native selector if supported; otherwise ask a concise question. No silent default provider.
+
+Codex candidate invocation: `codex exec --sandbox read-only --ephemeral --ignore-user-config -c 'approval_policy="never"' -c 'model_reasoning_effort="medium"' --model gpt-6-luna`. Verify options and model availability locally. Do not hardcode account paths. Prefer passing an authorized, sanitized diff to a temporary isolated workspace over granting access to the original repository. Verify actual filesystem and network boundaries; prompts are not enforcement. Gemini adapter must use a documented supported interface, not internal cache paths or bypasses. If scope cannot be enforced, stop and report the limitation.
+
+Both providers receive equivalent authorized material, without seeing one another's findings. Handle timeout, authentication failure, unsupported models and partial results explicitly.
