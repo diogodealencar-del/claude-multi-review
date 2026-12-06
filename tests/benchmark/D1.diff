@@ -1,0 +1,26 @@
+diff --git a/billing.py b/billing.py
+index fdffa2a..80f33a6 100644
+--- a/billing.py
++++ b/billing.py
+@@ -1 +1,20 @@
+-# placeholder
++"""Invoice totals.
++
++REQUIREMENTS
++R1. Money is computed with decimal.Decimal; binary floats are forbidden.
++R2. The discount is a percentage between 0 and 100 inclusive; values outside this
++    range must raise ValueError.
++R3. Totals are rounded to cents with ROUND_HALF_EVEN after the discount is applied.
++R4. An empty item list yields Decimal("0.00").
++"""
++from decimal import Decimal, ROUND_HALF_UP
++
++
++def line_total(unit_price, quantity):
++    return Decimal(float(unit_price) * quantity)
++
++
++def invoice_total(items, discount_pct):
++    subtotal = sum((line_total(price, qty) for price, qty in items), Decimal("0"))
++    total = subtotal * (Decimal(100) - Decimal(discount_pct)) / Decimal(100)
++    return total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)

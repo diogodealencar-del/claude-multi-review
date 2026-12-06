@@ -1,0 +1,10 @@
+{
+  "name": "multi-review",
+  "version": "0.1.0-beta.1",
+  "description": "Consent-gated independent GPT (Codex) and Gemini (Companion) review of tracked Git diffs. Pre-release.",
+  "author": {
+    "name": "Diogo de Alencar"
+  },
+  "license": "MIT",
+  "keywords": ["code-review", "codex", "gemini", "git-diff"]
+}

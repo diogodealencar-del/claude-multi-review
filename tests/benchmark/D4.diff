@@ -1,0 +1,20 @@
+diff --git a/stats.py b/stats.py
+index 12191d5..2d86b78 100644
+--- a/stats.py
++++ b/stats.py
+@@ -1,4 +1,14 @@
+-def mean(values):
++"""Small statistics helpers.
++
++REQUIREMENTS
++R1. mean() of an empty sequence returns 0.0.
++R2. Behaviour must not change in this refactor; only typing and documentation are added.
++"""
++from typing import Sequence
++
++
++def mean(values: Sequence[float]) -> float:
++    """Return the arithmetic mean, or 0.0 for an empty sequence."""
+     if not values:
+         return 0.0
+     return sum(values) / len(values)

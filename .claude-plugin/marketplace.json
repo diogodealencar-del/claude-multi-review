@@ -1,0 +1,18 @@
+{
+  "name": "claude-multi-review",
+  "description": "Pre-release marketplace for the multi-review plugin (independent GPT and Gemini diff review).",
+  "owner": {
+    "name": "Diogo de Alencar"
+  },
+  "plugins": [
+    {
+      "name": "multi-review",
+      "source": "./plugins/multi-review",
+      "description": "Consent-gated independent GPT (Codex) and Gemini (Companion) review of tracked Git diffs. Pre-release.",
+      "version": "0.1.0-beta.1",
+      "author": {
+        "name": "Diogo de Alencar"
+      }
+    }
+  ]
+}
