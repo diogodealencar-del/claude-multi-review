@@ -1,0 +1,13 @@
+{
+  "name": "claude-multi-review",
+  "owner": {
+    "name": "Diogo de Alencar"
+  },
+  "plugins": [
+    {
+      "name": "multi-review",
+      "source": "./plugins/multi-review",
+      "description": "Independent AI review (development scaffold)"
+    }
+  ]
+}
