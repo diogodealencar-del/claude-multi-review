@@ -21,3 +21,7 @@ Remaining release gates: documented Gemini stdin and tool restrictions; Codex st
 ## Integrated smoke results (2026-12-06)
 
 22 local unit tests passed at 16a61eb. User-reported Claude Code smoke tests succeeded for GPT, Gemini and both providers at e9db79f. GPT exited 0; Gemini rescue reported completion with gemini-4-hydrogen-medium. Combined output separated both results and assessed their evidence. Gemini identified an inconsistent synthetic hunk header, corrected subsequently. The Gemini hand-back may be a summary rather than verbatim output. These tests demonstrate functional invocation, not enforced confidentiality isolation, absence of all filesystem access, or review accuracy. Real project review remains disabled. Before enabling it, establish enforceable scope boundaries or obtain an explicit architectural decision changing the isolation requirement and document residual risks. No release authorized.
+
+## Approved architecture update
+
+User approved authorized review on 2026-12-06. Mandatory confidentiality isolation gate is superseded; disclose residual access and require per-review consent. Historical smoke results above remain unchanged. Real diff mode requires acceptance tests before release.
