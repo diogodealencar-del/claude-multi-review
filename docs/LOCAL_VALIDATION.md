@@ -1,6 +1,6 @@
 # Local validation gate
 
-This draft is an offline scaffold, not a functioning reviewer. Do not merge or publish as a working plugin.
+Functional development preview; do not publish until release gates and human approval are complete.
 
 From a clean clone of the development branch, run:
 ```sh
@@ -12,7 +12,7 @@ command -v gemini
 
 Validate plugin loading with the installed Claude Code's documented plugin-dir option, if present. Run doctor and selection commands only. No real project diff should be transmitted.
 
-Remaining release gates: documented Gemini stdin and tool restrictions; Codex stdin and tool restrictions; verified filesystem isolation on each supported OS; authenticated synthetic provider tests; timeout and error handling for real processes; benchmark; human approval. Do not enable live execution merely because offline tests pass.
+Historical initial release gates (superseded where noted below): provider interfaces, isolation, synthetic tests, error handling, benchmark and human approval. Do not enable live execution merely because offline tests pass.
 
 ## Observed macOS results (2026-12-06)
 
@@ -25,3 +25,7 @@ Remaining release gates: documented Gemini stdin and tool restrictions; Codex st
 ## Approved architecture update
 
 User approved authorized review on 2026-12-06. Mandatory confidentiality isolation gate is superseded; disclose residual access and require per-review consent. Historical smoke results above remain unchanged. Real diff mode requires acceptance tests before release.
+
+## Real diff acceptance
+
+At acc8335, user reported successful combined review of a tracked synthetic Git change from a / b to a / 0. Consent preceded execution, GPT exited 0, Gemini completed, and Claude confirmed the defect while separating redundant and inconclusive findings. No modifications were reported. This is functional acceptance, not independent verification of filesystem behavior or general review accuracy. Remaining gates: permanent marketplace installation, negative-path acceptance, benchmark, release review and explicit publication approval.
