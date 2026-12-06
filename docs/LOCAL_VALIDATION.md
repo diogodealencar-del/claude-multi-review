@@ -29,3 +29,7 @@ User approved authorized review on 2026-12-06. Mandatory confidentiality isolati
 ## Real diff acceptance
 
 At acc8335, user reported successful combined review of a tracked synthetic Git change from a / b to a / 0. Consent preceded execution, GPT exited 0, Gemini completed, and Claude confirmed the defect while separating redundant and inconclusive findings. No modifications were reported. This is functional acceptance, not independent verification of filesystem behavior or general review accuracy. Remaining gates: permanent marketplace installation, negative-path acceptance, benchmark, release review and explicit publication approval.
+
+## Permanent installation
+
+User reported successful local marketplace registration, user-scope installation of 0.1.0-beta.1, enabled status and interactive selector in a normal Claude session. Remote marketplace installation remains untested. Doctor updated to detect the actual Companion interface rather than standalone Gemini.
