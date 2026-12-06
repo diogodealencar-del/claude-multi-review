@@ -12,9 +12,10 @@ For `gpt --smoke`, ask the user to explicitly authorize sending the following fi
 
 ```diff
 diff --git a/sample.py b/sample.py
---- a/sample.py
+new file mode 100644
+--- /dev/null
 +++ b/sample.py
-@@ -1 +1,2 @@
+@@ -0,0 +1,2 @@
 +def divide(a, b):
 +    return a / b
 ```
@@ -24,9 +25,10 @@ After explicit consent, invoke the bundled script using the plugin root variable
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gpt_review.py" --consent-to-send <<'SYNTHETIC_DIFF'
 diff --git a/sample.py b/sample.py
---- a/sample.py
+new file mode 100644
+--- /dev/null
 +++ b/sample.py
-@@ -1 +1,2 @@
+@@ -0,0 +1,2 @@
 +def divide(a, b):
 +    return a / b
 SYNTHETIC_DIFF
