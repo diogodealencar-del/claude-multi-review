@@ -1,34 +1,54 @@
 # Claude Multi Review
 
-Experimental independent diff review for Claude Code using OpenAI Codex and Google Gemini Companion. Functional macOS acceptance test completed; not yet a public release.
+Claude Code plugin for **independent, consent-gated diff review** by OpenAI Codex (GPT) and Google Gemini Companion. Version `0.1.0-beta.1` (pre-release). [Português](README.pt-BR.md).
+
+| Platform | Status |
+|---|---|
+| macOS | Validated (one machine; Claude Code 2.1.337, Codex CLI 0.174.0) |
+| Linux | Experimental: offline tests are expected to run; no live validation |
+| Windows | Not supported |
 
 ## Requirements
 
-Claude Code, Git, Python 3.10+, authenticated Codex CLI for GPT, and an installed authenticated Gemini Companion exposing gemini:gemini-rescue for Gemini. Use your own accounts; availability and quotas vary. No custom API gateway or credential store.
+Claude Code, Git, Python 3.9+ (offline tests pass on 3.9.6, 3.12.10 and 3.14.6 on macOS), an authenticated Codex CLI for GPT, and an installed, authenticated Gemini Companion plugin exposing the `gemini:gemini-rescue` subagent for Gemini (the standalone Gemini CLI is not required). Use your own accounts; availability and quotas vary. No API gateway, server or credential store is added.
 
-## Development installation
-
-Clone the authorized repository, switch to feat/multi-review-mvp and run from your target repository:
+## Install
 
 ```sh
-claude --plugin-dir /absolute/path/to/claude-multi-review/plugins/multi-review
+claude plugin marketplace add diogodealencar-del/claude-multi-review
+claude plugin install multi-review@claude-multi-review
 ```
 
-## Usage
+Restart Claude Code, then run `/multi-review:doctor`. Installation from the GitHub marketplace is expected to work like any marketplace but has **not yet been validated end to end**; the plugin was validated through a local-folder marketplace.
 
-- /multi-review:doctor
-- /multi-review:review (interactive selection)
-- /multi-review:review gpt
-- /multi-review:review gemini
-- /multi-review:review all
-- /multi-review:review gpt --model gpt-6-luna --effort medium
+## Update
 
-Review scope is tracked staged and unstaged changes relative to HEAD, excluding untracked files and submodules. Binary, empty, truncated and oversized diffs are rejected. Maximum 64 KiB. Preview and explicitly authorize the exact snapshot before transmission. GPT model and effort are provisional defaults.
+```sh
+claude plugin marketplace update claude-multi-review
+claude plugin update multi-review@claude-multi-review
+```
 
-## Security
+Restart Claude Code to apply the update.
 
-Read-only is not a confidentiality boundary. Providers may access additional readable files or network resources; isolation is not verified. Do not use sensitive repositories if this residual risk is unacceptable. No automatic edits, commits, retries or provider substitution. Gemini hand-back may be a summary rather than verbatim output. See [security](docs/SECURITY.md).
+## Uninstall
+
+```sh
+claude plugin uninstall multi-review@claude-multi-review
+claude plugin marketplace remove claude-multi-review
+```
+
+## Use
+
+- `/multi-review:doctor` checks local interfaces without sending anything.
+- `/multi-review:review` (interactive selection), `/multi-review:review gpt`, `gemini` or `all`. For GPT: `--model MODEL` and `--effort low|medium|high`; defaults `gpt-6-luna` / `medium` (configurable, provisional).
+- `--smoke` sends a fixed synthetic diff instead of your changes.
+
+Scope: tracked staged and unstaged changes relative to HEAD; untracked files and submodules are excluded. Binary, empty, non-UTF-8 and over-64 KiB diffs are rejected, never truncated. The diff is captured once into a private temporary file with its SHA-256 (`snapshot.py`); you read the exact content and authorize that snapshot; GPT receives the same bytes on stdin with the hash enforced; Gemini receives the snapshot through the model context. Nothing is sent without your explicit consent. There are no retries, no provider substitution, and no automatic edits or commits. Findings from each provider are shown separately and classified by Claude.
+
+## Security and limitations
+
+Read-only is **not** a confidentiality boundary: providers may read other readable files and use the network despite instructions. The GPT process receives only an allowlisted set of environment variables (provider auth, proxy/CA and locale settings; unrelated credentials are not forwarded), its output is capped at 1 MiB, and cancellation or timeout kills its process group. SIGKILL of the parent cannot be intercepted. Gemini's hand-back may be a summary and its input is not byte-verifiable. Consent, cancellation and provider independence are enforced by skill instructions, not by code. Avoid sensitive repositories if that is unacceptable. Full list: [SECURITY](docs/SECURITY.md).
 
 ## Status
 
-22 offline tests and macOS integrated synthetic Git diff acceptance reported successful. Linux live integration, permanent marketplace installation, broader quality benchmark and release approval remain pending. [Português](README.pt-BR.md).
+71 offline tests; synthetic benchmark (small sample) and a GPT + Gemini self-review were executed ([BENCHMARK](docs/BENCHMARK.md), [TEST_PLAN](docs/TEST_PLAN.md)). CI is defined but not yet observed running. See [CHANGELOG](CHANGELOG.md), [ROADMAP](docs/ROADMAP.md) and [RELEASE_PROCESS](docs/RELEASE_PROCESS.md). License: MIT.

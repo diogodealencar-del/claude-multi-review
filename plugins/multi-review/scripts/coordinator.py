@@ -1,4 +1,4 @@
-"""Offline coordination primitives. Live execution remains disabled."""
+"""Offline consolidation helper; the live flow is described in SKILL.md and does not call it."""
 from dataclasses import dataclass
 
 PROVIDERS = {"gpt": ("gpt",), "gemini": ("gemini",), "all": ("gpt", "gemini")}

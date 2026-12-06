@@ -1,0 +1,33 @@
+diff --git a/storage.py b/storage.py
+index fdffa2a..309518b 100644
+--- a/storage.py
++++ b/storage.py
+@@ -1 +1,27 @@
+-# placeholder
++"""Attachment storage.
++
++REQUIREMENTS
++R1. Files may only be read or written inside BASE_DIR; user-supplied names must not
++    be able to escape it.
++R2. Writes must be atomic: a reader must never observe a partially written file.
++"""
++import os
++import tempfile
++from pathlib import Path
++
++BASE_DIR = Path("/srv/attachments").resolve()
++
++
++def read_attachment(name):
++    with open(os.path.join(BASE_DIR, name), "rb") as handle:
++        return handle.read()
++
++
++def save_attachment(name, data):
++    target = (BASE_DIR / name).resolve()
++    if BASE_DIR not in target.parents:
++        raise ValueError("path escapes BASE_DIR")
++    fd, tmp = tempfile.mkstemp(dir=BASE_DIR)
++    with os.fdopen(fd, "wb") as handle:
++        handle.write(data)
++    os.replace(tmp, target)

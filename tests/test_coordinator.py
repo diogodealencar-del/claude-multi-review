@@ -28,3 +28,27 @@ class CoordinatorTests(unittest.TestCase):
     def test_no_fallback(self):
         with self.assertRaises(ValueError):
             consolidate("gpt", [Result("gemini", "ok", "finding")])
+
+    def test_partial_failure_keeps_each_provider_separate(self):
+        text = consolidate("all", [Result("gpt", "ok", "GPT-FINDING"),
+                                   Result("gemini", "timeout", "Provider exceeded timeout")])
+        gpt, gemini = text.split("\n\n")
+        self.assertEqual(gpt, "gpt: ok\nGPT-FINDING")
+        self.assertEqual(gemini, "gemini: timeout\nProvider exceeded timeout")
+        self.assertNotIn("GPT-FINDING", gemini)
+
+    def test_all_providers_failing_is_reported_not_hidden(self):
+        text = consolidate("all", [Result("gpt", "error", "e1"), Result("gemini", "unavailable", "e2")])
+        self.assertIn("gpt: error", text)
+        self.assertIn("gemini: unavailable", text)
+
+    def test_unknown_status_rejected(self):
+        with self.assertRaises(ValueError):
+            consolidate("gpt", [Result("gpt", "approved", "")])
+
+    def test_missing_provider_is_never_substituted(self):
+        self.assertEqual(consolidate("gemini", []), "gemini: unavailable (no result)")
+
+
+if __name__ == "__main__":
+    unittest.main()

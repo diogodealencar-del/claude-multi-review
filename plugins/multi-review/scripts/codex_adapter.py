@@ -29,6 +29,8 @@ def build_prompt(diff: str) -> str:
     """Prepare bounded, explicitly untrusted review material."""
     if not diff.strip():
         raise ValueError("Empty diff")
+    if "\x00" in diff:
+        raise ValueError("NUL byte in diff; binary content is not supported")
     if len(diff.encode("utf-8")) > MAX_DIFF_BYTES:
         raise ValueError("Diff exceeds input limit; narrow scope explicitly")
     return (

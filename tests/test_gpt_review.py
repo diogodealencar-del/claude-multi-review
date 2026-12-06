@@ -14,7 +14,9 @@ from process_runner import ProcessResult
 class GptReviewTests(unittest.TestCase):
     def invoke(self, args, content="+ synthetic diff"):
         stderr, stdout = io.StringIO(), io.StringIO()
-        with patch.object(sys, "stdin", io.StringIO(content)), \
+        raw = content if isinstance(content, bytes) else content.encode("utf-8")
+        stdin = io.TextIOWrapper(io.BytesIO(raw), encoding="utf-8")
+        with patch.object(sys, "stdin", stdin), \
              contextlib.redirect_stderr(stderr), contextlib.redirect_stdout(stdout):
             code = gpt_review.main(args)
         return code, stdout.getvalue(), stderr.getvalue()

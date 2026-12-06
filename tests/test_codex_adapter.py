@@ -43,6 +43,13 @@ class CodexAdapterTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 adapter.build_prompt(diff)
 
+    def test_byte_limit_boundary_and_nul(self):
+        self.assertTrue(adapter.build_prompt("a" * 65536))
+        with self.assertRaises(ValueError):
+            adapter.build_prompt("a" * 65537)
+        with self.assertRaises(ValueError):
+            adapter.build_prompt("+ a\x00b")
+
 
 if __name__ == "__main__":
     unittest.main()
