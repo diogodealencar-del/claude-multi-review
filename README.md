@@ -5,7 +5,7 @@ Claude Code plugin for **independent, consent-gated diff review** by OpenAI Code
 | Platform | Status |
 |---|---|
 | macOS | Validated (one machine; Claude Code 2.1.337, Codex CLI 0.174.0) |
-| Linux | Experimental: offline tests are expected to run; no live validation |
+| Linux | Experimental: offline CI passed; no live validation |
 | Windows | Not supported |
 
 ## Requirements
@@ -16,10 +16,10 @@ Claude Code, Git, Python 3.9+ (offline tests pass on 3.9.6, 3.12.10 and 3.14.6 o
 
 ```sh
 claude plugin marketplace add diogodealencar-del/claude-multi-review
-claude plugin install multi-review@claude-multi-review
+claude plugin install multi-review@claude-multi-review --scope user
 ```
 
-Restart Claude Code, then run `/multi-review:doctor`. Installation from the GitHub marketplace is expected to work like any marketplace but has **not yet been validated end to end**; the plugin was validated through a local-folder marketplace.
+Restart Claude Code, then run `/multi-review:doctor`. Installation from the GitHub marketplace was validated on macOS, including the doctor and combined GPT + Gemini smoke test, while the repository was private and authenticated. Anonymous installation after publication has not been independently tested.
 
 ## Update
 
@@ -51,4 +51,4 @@ Read-only is **not** a confidentiality boundary: providers may read other readab
 
 ## Status
 
-71 offline tests; synthetic benchmark (small sample) and a GPT + Gemini self-review were executed ([BENCHMARK](docs/BENCHMARK.md), [TEST_PLAN](docs/TEST_PLAN.md)). CI is defined but not yet observed running. See [CHANGELOG](CHANGELOG.md), [ROADMAP](docs/ROADMAP.md) and [RELEASE_PROCESS](docs/RELEASE_PROCESS.md). License: MIT.
+71 offline tests; synthetic benchmark (small sample) and a GPT + Gemini self-review were executed ([BENCHMARK](docs/BENCHMARK.md), [TEST_PLAN](docs/TEST_PLAN.md)). CI passed on the pull request and main branch (Ubuntu 24.04 and macOS, Python 3.9 and 3.12). See [CHANGELOG](CHANGELOG.md), [ROADMAP](docs/ROADMAP.md) and [RELEASE_PROCESS](docs/RELEASE_PROCESS.md). License: MIT.
