@@ -5,7 +5,7 @@ Plugin do Claude Code para **revisão independente de diffs, com consentimento e
 | Plataforma | Situação |
 |---|---|
 | macOS | Validada (uma máquina; Claude Code 2.1.337, Codex CLI 0.174.0) |
-| Linux | Experimental: testes offline devem rodar; sem validação ao vivo |
+| Linux | Experimental: CI offline aprovado; sem validação ao vivo |
 | Windows | Não suportado |
 
 ## Requisitos
@@ -16,10 +16,10 @@ Claude Code, Git, Python 3.9+ (testes offline aprovados em 3.9.6, 3.12.10 e 3.14
 
 ```sh
 claude plugin marketplace add diogodealencar-del/claude-multi-review
-claude plugin install multi-review@claude-multi-review
+claude plugin install multi-review@claude-multi-review --scope user
 ```
 
-Reinicie o Claude Code e execute `/multi-review:doctor`. A instalação pelo marketplace do GitHub deve funcionar como qualquer marketplace, mas **ainda não foi validada de ponta a ponta**; o plugin foi validado por marketplace de pasta local.
+Reinicie o Claude Code e execute `/multi-review:doctor`. A instalação pelo marketplace do GitHub foi validada no macOS, incluindo o doctor e o teste sintético conjunto com GPT e Gemini, enquanto o repositório era privado e autenticado. A instalação anônima após a publicação ainda não foi testada independentemente.
 
 ## Atualização
 
@@ -51,4 +51,4 @@ Somente leitura **não** garante confidencialidade: os provedores podem ler outr
 
 ## Situação
 
-71 testes offline; benchmark sintético (amostra pequena) e autorrevisão com GPT e Gemini executados ([BENCHMARK](docs/BENCHMARK.md), [TEST_PLAN](docs/TEST_PLAN.md)). O CI está definido, mas ainda não foi observado em execução. Veja [CHANGELOG](CHANGELOG.md), [ROADMAP](docs/ROADMAP.md) e [RELEASE_PROCESS](docs/RELEASE_PROCESS.md). Licença: MIT.
+71 testes offline; benchmark sintético (amostra pequena) e autorrevisão com GPT e Gemini executados ([BENCHMARK](docs/BENCHMARK.md), [TEST_PLAN](docs/TEST_PLAN.md)). O CI foi aprovado no pull request e na branch main (Ubuntu 24.04 e macOS, Python 3.9 e 3.12). Veja [CHANGELOG](CHANGELOG.md), [ROADMAP](docs/ROADMAP.md) e [RELEASE_PROCESS](docs/RELEASE_PROCESS.md). Licença: MIT.
